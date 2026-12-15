@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="utf-8">
+    <title>Event Horizon | Cadastrar novo usuário</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #2b2725;
+            color: #ffffff;
+            font-family: sans-serif;
+            padding: 3.5rem 2rem;
+        }
+        .cadastro-wrapper {
+            max-width: 1120px;
+            width: 100%;
+        }
+        h1 {
+            margin: 0 0 2.2rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(260px, 1fr));
+            gap: 1.4rem 1.8rem;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .field-group label {
+            margin-bottom: 0.45rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+        .field-group input {
+            width: 100%;
+            height: 36px;
+            padding: 0.4rem 0.65rem;
+            background-color: #262220;
+            color: #ffffff;
+            border: 1px solid #6e6763;
+            border-radius: 3px;
+            font-size: 0.95rem;
+        }
+        .field-group input:focus {
+            outline: none;
+            border-color: #5ea1ff;
+        }
+        .errorlist {
+            list-style: none;
+            margin: 0.35rem 0 0;
+            padding: 0;
+            color: #ff8a80;
+            font-size: 0.82rem;
+        }
+        .non-field-errors {
+            margin-bottom: 1.2rem;
+            color: #ff8a80;
+            font-size: 0.9rem;
+        }
+        .btn-cadastrar {
+            margin-top: 2rem;
+            padding: 0.65rem 1.25rem;
+            background-color: #4ea3ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-cadastrar:hover {
+            background-color: #388ee8;
+        }
+        .login-footer {
+            margin-top: 1.1rem;
+            font-size: 0.88rem;
+            color: #e0e0e0;
+        }
+        .login-footer a {
+            color: #4ea3ff;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cadastro-wrapper">
+        <h1>Cadastrar novo usuário</h1>
+
+        {% if form.non_field_errors %}
+            <div class="non-field-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field-group">
+                    <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn-cadastrar">Cadastrar Novo Usuário</button>
+        </form>
+
+        <p class="login-footer">Já possui cadastro? <a href="{% url 'login' %}">Faça o login.</a></p>
+    </div>
+</body>
+</html>

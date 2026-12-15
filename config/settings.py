@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'apps.login',
+    'apps.eventos.login',
     'apps.eventos',
 ]
 
@@ -128,4 +128,6 @@ MAILERS = {
     },
 }
 
-LOGIN_URL = '/admin/login/'
+LOGIN_URL = '/login/'
+
+LOGIN_REDIRECT_URL = '/'
