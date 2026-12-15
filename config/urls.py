@@ -3,8 +3,7 @@ from django.contrib.auth import logout, views as auth_views
 from django.shortcuts import redirect
 from django.urls import include, path
 
-# Ajuste o caminho abaixo se suas funções estiverem em apps.eventos.views
-from apps.eventos.login import views as login_views
+from login import views as login_views
 
 
 def logout_view(request):
