@@ -37,11 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-<<<<<<< HEAD
     'apps.login',
     'apps.eventos',
-=======
->>>>>>> 1004d09d27325426a4f27f16bbae9a7cd703ca3c
 ]
 
 MIDDLEWARE = [
@@ -119,11 +116,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-<<<<<<< HEAD
-STATIC_URL = '/static/'
-=======
 STATIC_URL = 'static/'
->>>>>>> 1004d09d27325426a4f27f16bbae9a7cd703ca3c
 
 
 # Email
@@ -134,3 +127,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+LOGIN_URL = '/admin/login/'
