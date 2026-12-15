@@ -28,7 +28,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    'joao_marcos_sistema_django.onrender.com',
+    'joao-marcos-sistema-django.onrender.com',
 ]
 
 
